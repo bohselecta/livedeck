@@ -1,0 +1,34 @@
+appId: cloud.chatcard.livecommentdesk
+productName: LIVE Comment Desk
+directories:
+  output: release
+files:
+  - electron/dist/**
+  - .next/standalone/**
+  - .next/static/**
+  - public/**
+  - package.json
+extraResources:
+  - from: seed/demo-comments.csv
+    to: seed/demo-comments.csv
+mac:
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  target:
+    - dmg
+    - zip
+  icon: desktop/assets/icon.icns
+win:
+  target:
+    - nsis
+    - zip
+  icon: desktop/assets/icon.ico
+  perMachine: false
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: desktop/assets/icon.png
+publish:
+  provider: github
+  releaseType: draft

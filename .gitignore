@@ -1,0 +1,33 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+electron/dist/
+release/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs & test output
+*.log
+npm-debug.log*
+pnpm-debug.log*
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Misc
+*.tsbuildinfo
+.cursor/plans/*.local.md

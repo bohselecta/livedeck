@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LIVE Comment Desk Session State",
+  "type": "object",
+  "required": [
+    "session",
+    "viewers",
+    "comments",
+    "batches",
+    "updatedAt"
+  ],
+  "properties": {
+    "session": {
+      "type": "object"
+    },
+    "viewers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "importErrors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  }
+}

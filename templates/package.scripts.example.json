@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "dev": "next dev",
+    "build:web": "next build",
+    "desktop:dev": "concurrently \"pnpm dev\" \"wait-on http://127.0.0.1:3000 && electron .\"",
+    "desktop:build": "pnpm build:web && electron-builder --dir",
+    "desktop:pack": "pnpm build:web && electron-builder",
+    "desktop:pack:mac": "pnpm build:web && electron-builder --mac",
+    "desktop:pack:win": "pnpm build:web && electron-builder --win",
+    "desktop:pack:linux": "pnpm build:web && electron-builder --linux",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:desktop": "tsx scripts/smoke-desktop.ts",
+    "verify": "python3 scripts/verify_build.py"
+  }
+}

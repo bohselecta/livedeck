@@ -1,0 +1,13 @@
+# LIVE Comment Desk Cursor Rules
+
+- Build as a desktop-first Electron app with a native-feeling user experience.
+- Do not expose localhost, terminal, package managers, or developer workflows to normal users.
+- Manual Mode and Demo Mode are the reliable core.
+- TikTok Capture is experimental and must never break Manual Mode.
+- Exact Script Mode must work without AI.
+- Use frozen batch snapshot logic: active scripts must not mutate while the host is reading.
+- Persist all user data under Electron userData paths.
+- Prefer JSONL + atomic JSON snapshots for desktop v1.
+- Keep Electron secure: nodeIntegration false, contextIsolation true, minimal typed preload API, no arbitrary navigation.
+- Use accessible, high-legibility dark-mode-first UI.
+- Run verification gates before claiming completion.

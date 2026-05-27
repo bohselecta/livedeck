@@ -1,0 +1,53 @@
+---
+description: LIVE Comment Desk desktop-first product and engineering rules
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# LIVE Comment Desk v4 Rules
+
+This project is desktop-first. The released product must feel like a normal installed app.
+
+## Never do this in production UX
+
+- Open a browser window.
+- Show `localhost`.
+- Require Node, pnpm, npm, Git, Python, or Terminal.
+- Depend on TikTok Capture for core usefulness.
+- Auto-speak or auto-post comments.
+- Hide original comments behind AI summaries.
+
+## Always do this
+
+- App launches as a native Electron window.
+- First-run includes offline Demo Mode.
+- Manual Mode works without network.
+- User data persists in `app.getPath("userData")`.
+- Failed imports go to an Import Errors panel.
+- TikTok connector errors are surfaced without crashing.
+- Reader Mode is large, stable, and easy to read live.
+- Batch scripts freeze at cutoff time.
+- New comments after cutoff wait for next batch.
+
+## Desktop security
+
+Use:
+- `nodeIntegration: false`
+- `contextIsolation: true`
+- minimal preload with `contextBridge`
+- validated IPC payloads
+- no renderer filesystem access
+- no arbitrary shell execution
+- local server bound to `127.0.0.1` only if used internally
+- block arbitrary navigation/window opening
+
+## Verification
+
+Do not claim complete until:
+- unit tests pass
+- parser tests pass
+- batch snapshot tests pass
+- web build passes
+- desktop smoke path is documented or automated
+- `python3 scripts/verify_build.py` passes

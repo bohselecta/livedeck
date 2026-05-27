@@ -1,0 +1,78 @@
+{
+  "name": "live-comment-desk",
+  "version": "4.0.0",
+  "description": "LIVE Comment Desk — desktop command desk for livestream callers",
+  "license": "MIT",
+  "author": "LIVE Comment Desk Contributors",
+  "homepage": "https://github.com/bohselecta/livedeck#readme",
+  "bugs": {
+    "url": "https://github.com/bohselecta/livedeck/issues"
+  },
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "dev": "next dev -p 3000 -H 127.0.0.1",
+    "build": "pnpm build:web",
+    "build:web": "next build && node scripts/copy-standalone-assets.mjs",
+    "start": "next start -p 3000 -H 127.0.0.1",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:desktop": "tsx scripts/smoke-desktop.ts",
+    "verify": "python3 scripts/verify_build.py && pnpm typecheck && pnpm test",
+    "desktop:dev": "concurrently -k \"pnpm dev\" \"wait-on http://127.0.0.1:3000 && tsx electron/dev.ts\"",
+    "desktop:build": "pnpm build:web && pnpm electron:compile",
+    "electron:compile": "node scripts/build-electron.mjs",
+    "desktop:pack": "pnpm desktop:build && electron-builder",
+    "desktop:pack:mac": "pnpm desktop:build && electron-builder --mac",
+    "desktop:pack:win": "pnpm desktop:build && electron-builder --win",
+    "desktop:pack:linux": "pnpm desktop:build && electron-builder --linux"
+  },
+  "dependencies": {
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@types/uuid": "^10.0.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.4",
+    "electron": "^36.2.1",
+    "electron-builder": "^26.0.12",
+    "@eslint/eslintrc": "^3.3.1",
+    "eslint": "^9.27.0",
+    "eslint-config-next": "^15.3.3",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "extends": "electron-builder.yml"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["electron", "esbuild"]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bohselecta/livedeck.git"
+  },
+  "keywords": [
+    "livestream",
+    "comments",
+    "electron",
+    "desktop",
+    "tiktok-live",
+    "creator-tools",
+    "local-first"
+  ]
+}

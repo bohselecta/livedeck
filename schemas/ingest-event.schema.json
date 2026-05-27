@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LIVE Comment Desk Ingest Event",
+  "type": "object",
+  "required": [
+    "id",
+    "sessionId",
+    "eventType",
+    "receivedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "eventType": {
+      "type": "string"
+    },
+    "payload": {},
+    "receivedAt": {
+      "type": "string"
+    }
+  }
+}
